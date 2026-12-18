@@ -1,0 +1,25 @@
+[build-system]
+requires = ["uv_build>=0.12,<0.13"]
+build-backend = "uv_build"
+
+[project]
+name = "g1-isaaclab-transformer"
+version = "0.1.0"
+description = "Unitree G1 walking task for Isaac Lab, trained with RSL-RL PPO and a transformer actor."
+requires-python = ">=3.11"
+# Isaac Lab (isaaclab, isaaclab_rl, isaaclab_tasks, isaaclab_assets), rsl-rl and torch are
+# provided by the Isaac Lab image. Install this package with --no-deps so pip/uv never
+# replaces them (see dockerfile/Dockerfile.g1_isaaclab).
+dependencies = []
+
+# The `isaaclab` CLI imports every package registered here at startup, so the G1 tasks
+# are available to `isaaclab train/play` without --external_callback.
+
+# functionally it is an extension of isaaclab_tasks, but physically it remains an independent Python package.
+[project.entry-points."isaaclab.tasks"] # with this, isaaclab.tasks is an entry-point group name
+g1 = "g1"
+
+[tool.uv.build-backend]
+# Package lives in src/g1
+module-name = "g1"
+module-root = "src"
